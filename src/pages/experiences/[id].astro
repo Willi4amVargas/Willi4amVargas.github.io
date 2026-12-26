@@ -11,14 +11,14 @@ interface Props {
 export async function getStaticPaths() {
   const experiences = await getCollection("experiences");
   return experiences.map((exp) => ({
-    params: { id: exp.slug },
+    params: { id: exp.id },
     props: { exp },
   }));
 }
 
 const { exp } = Astro.props;
 const { Content } = await render(exp);
-const { slug } = exp;
+const { id } = exp;
 const { title, description, technologies_icons } = exp.data;
 ---
 
@@ -28,7 +28,7 @@ const { title, description, technologies_icons } = exp.data;
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-white/10 pb-8">
         <h1 
           class="text-3xl md:text-5xl font-bold text-white leading-tight" 
-          transition:name={slug + "-title"}
+          transition:name={id + "-title"}
         >
           {title}
         </h1>

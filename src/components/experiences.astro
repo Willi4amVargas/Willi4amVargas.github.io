@@ -22,12 +22,12 @@ const experiences = await getCollection("experiences");
             {/* CONTENT */}
             <div class="md:col-span-9">
               <a
-                href={`/experiences/${exp.slug}`}
+                href={`/experiences/${exp.id}`}
                 class="inline-block group-hover:text-blue-400 transition-colors"
               >
                 <h2
                   class="text-2xl font-bold text-white mb-4"
-                  transition:name={exp.slug + "-title"}
+                  transition:name={exp.id + "-title"}
                 >
                   {exp.data.title}
                 </h2>
@@ -56,7 +56,7 @@ const experiences = await getCollection("experiences");
             </div>
             
             {/* Link Overlay */}
-            <a href={`/experiences/${exp.slug}`} class="absolute inset-0 z-0" aria-label={`View ${exp.data.title}`}></a>
+            <a href={`/experiences/${exp.id}`} class="absolute inset-0 z-0" aria-label={`View ${exp.data.title}`}></a>
           </div>
         );
       })
